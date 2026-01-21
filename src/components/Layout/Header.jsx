@@ -5,8 +5,12 @@ const Header = () => {
     return (
         <header className={styles.header}>
             <h1 className={styles.title}>
-                SpendTracker
+                November
             </h1>
+            <div className={styles.actions}>
+                <button className={styles.actionBtn}>+</button>
+                <button className={styles.actionBtn}>⋮</button>
+            </div>
         </header>
     );
 };

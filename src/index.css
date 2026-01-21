@@ -1,25 +1,32 @@
 :root {
-  --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-family: 'Roboto Condensed', 'Inter', system-ui, -apple-system, sans-serif;
 
-  /* Modern Web Palette - Google Play Style */
-  --color-primary: #0b57d0;
-  /* Google Blue */
-  --color-primary-light: #d3e3fd;
-  --color-bg: #f8f9fa;
-  --color-surface: #ffffff;
-  --color-text-main: #1f1f1f;
+  /* Spendee-like Palette */
+  --color-primary: #ff9800;
+  /* Orange */
+  --color-primary-dark: #f57c00;
+  --color-bg: #e0e0e0;
+  /* Light Grey background */
+  --color-surface: #f5f5f5;
+  /* Off-white surface */
+  --color-header-bg: #4e342e;
+  /* Brown */
+  --color-header-text: #ffffff;
+
+  --color-text-main: #212121;
   --color-text-secondary: #757575;
-  --color-border: #e0e0e0;
+  --color-border: #bdbdbd;
 
-  --color-success: #146c2e;
-  --color-success-bg: #c4eed0;
-  --color-danger: #b3261e;
-  --color-danger-bg: #f9dedc;
+  --color-success: #4caf50;
+  --color-success-bg: #c8e6c9;
+  --color-danger: #f44336;
+  --color-danger-bg: #ffcdd2;
 
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  --radius-md: 12px;
-  --radius-lg: 16px;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+  --shadow-md: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
+  --radius-md: 4px;
+  /* Sharper corners */
+  --radius-lg: 8px;
   --radius-full: 9999px;
 }
 

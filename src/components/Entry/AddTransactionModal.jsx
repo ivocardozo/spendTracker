@@ -30,16 +30,16 @@ const AddTransactionModal = ({ onClose }) => {
 
     return (
         <div className={styles.overlay} onClick={onClose}>
-
             <div
                 className={`${styles.modal} slide-up`}
                 onClick={e => e.stopPropagation()}
             >
                 <div className={styles.header}>
-                    <h2 className={styles.title}>Add Transaction</h2>
                     <button onClick={onClose} className={styles.closeBtn}>×</button>
+                    <span className={styles.doneBtn} onClick={handleSubmit}>Done</span>
                 </div>
 
+                {/* Type Toggle Tabs */}
                 <div className={styles.typeToggle}>
                     <button
                         className={`${styles.toggleBtn} ${type === 'expense' ? styles.expenseActive : ''}`}
@@ -55,21 +55,21 @@ const AddTransactionModal = ({ onClose }) => {
                     </button>
                 </div>
 
+                {/* Form Group */}
                 <form onSubmit={handleSubmit} className={styles.form}>
-                    <div className={styles.field}>
-                        <label className={styles.label}>Amount</label>
+                    <h3 className={styles.sectionTitle}>Transaction Details</h3>
+
+                    <div className={styles.row}>
+                        <label className={styles.label}>Date</label>
                         <input
-                            type="number"
-                            value={amount}
-                            onChange={e => setAmount(e.target.value)}
-                            placeholder="0.00"
-                            step="0.01"
-                            autoFocus
-                            className={`${styles.input} ${styles.amountInput}`}
+                            type="date"
+                            value={date}
+                            onChange={e => setDate(e.target.value)}
+                            className={styles.input}
                         />
                     </div>
 
-                    <div className={styles.field}>
+                    <div className={styles.row}>
                         <label className={styles.label}>Category</label>
                         <select
                             value={category}
@@ -80,32 +80,37 @@ const AddTransactionModal = ({ onClose }) => {
                         </select>
                     </div>
 
-                    <div className={styles.field}>
-                        <label className={styles.label}>Date</label>
+                    <div className={styles.row}>
+                        <label className={styles.label}>Amount</label>
                         <input
-                            type="date"
-                            value={date}
-                            onChange={e => setDate(e.target.value)}
+                            type="number"
+                            value={amount}
+                            onChange={e => setAmount(e.target.value)}
+                            placeholder="0.00"
+                            step="0.01"
+                            autoFocus
                             className={styles.input}
                         />
                     </div>
 
-                    <div className={styles.field}>
-                        <label className={styles.label}>Note (Optional)</label>
+                    <h3 className={styles.sectionTitle} style={{ marginTop: '20px' }}>Optional Details</h3>
+                    <div className={styles.row}>
+                        <label className={styles.label}>Note</label>
                         <input
                             type="text"
                             value={note}
                             onChange={e => setNote(e.target.value)}
-                            placeholder="Description..."
+                            placeholder="Enter note"
                             className={styles.input}
                         />
                     </div>
 
                     <button
-                        type="submit"
-                        className={styles.submitBtn}
+                        type="button"
+                        onClick={onClose}
+                        className={styles.deleteBtn}
                     >
-                        Save Transaction
+                        Cancel
                     </button>
                 </form>
             </div>

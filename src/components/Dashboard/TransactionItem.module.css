@@ -1,76 +1,58 @@
 .item {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 16px;
+    padding: 12px 16px;
     background-color: var(--color-surface);
-    border-radius: var(--radius-md);
-    margin-bottom: 12px;
-    box-shadow: var(--shadow-sm);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    /* Very subtle divider */
 }
 
-.left {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.icon {
+.iconContainer {
+    font-size: 1.5rem;
+    margin-right: 16px;
     width: 40px;
     height: 40px;
-    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.2rem;
+    /* Optional: Background circle if desired, but sticking to simple icon for now */
 }
 
-.info {
+.content {
+    flex: 1;
     display: flex;
     flex-direction: column;
+    gap: 4px;
+}
+
+.topRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
 }
 
 .category {
-    font-weight: 600;
+    font-size: 1rem;
+    font-weight: 500;
     color: var(--color-text-main);
 }
 
-.date {
-    font-size: 0.8rem;
-    color: var(--color-text-secondary);
-}
-
-.right {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
 .amount {
-    font-weight: 600;
+    font-size: 1rem;
+    font-weight: 500;
 }
 
-.deleteBtn {
+.income {
+    color: var(--color-success);
+}
+
+.expense {
+    color: var(--color-danger);
+}
+
+.bottomRow {
+    font-size: 0.75rem;
     color: var(--color-text-secondary);
-    font-size: 1.2rem;
-    padding: 0 5px;
-}
-
-/* Modifiers */
-.incomeIcon {
-    background-color: var(--color-success-bg);
-    color: var(--color-success);
-}
-
-.expenseIcon {
-    background-color: var(--color-danger-bg);
-    color: var(--color-danger);
-}
-
-.incomeAmount {
-    color: var(--color-success);
-}
-
-.expenseAmount {
-    color: var(--color-danger);
+    display: flex;
+    justify-content: space-between;
 }

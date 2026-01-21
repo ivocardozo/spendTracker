@@ -1,35 +1,40 @@
 import React from 'react';
-import { useTransactions } from '../../context/TransactionContext';
 import styles from './TransactionItem.module.css';
 
 const TransactionItem = ({ transaction }) => {
-    const { deleteTransaction } = useTransactions();
     const isIncome = transaction.type === 'income';
 
-    return (
-        <div className={`${styles.item} fade-in`}>
-            <div className={styles.left}>
-                <div className={`${styles.icon} ${isIncome ? styles.incomeIcon : styles.expenseIcon}`}>
-                    {isIncome ? '+' : '-'}
-                </div>
-                <div className={styles.info}>
-                    <div className={styles.category}>{transaction.category}</div>
-                    <div className={styles.date}>
-                        {new Date(transaction.date).toLocaleDateString()}
-                    </div>
-                </div>
-            </div>
+    // Generic icons based on category
+    const getIcon = (cat) => {
+        switch (cat.toLowerCase()) {
+            case 'food': return '🍔';
+            case 'transport': return '🚌';
+            case 'fuel': return '⛽';
+            case 'shopping': return '🛒';
+            case 'bills': return '🧾';
+            case 'entertainment': return '🎬';
+            case 'health': return '💊';
+            case 'salary': return '💰';
+            case 'gift': return '🎁';
+            default: return '🏷️';
+        }
+    };
 
-            <div className={styles.right}>
-                <span className={`${styles.amount} ${isIncome ? styles.incomeAmount : styles.expenseAmount}`}>
-                    {isIncome ? '+' : '-'}${Number(transaction.amount).toFixed(2)}
-                </span>
-                <button
-                    onClick={() => deleteTransaction(transaction.id)}
-                    className={styles.deleteBtn}
-                >
-                    ×
-                </button>
+    return (
+        <div className={styles.item}>
+            <div className={styles.iconContainer}>
+                {getIcon(transaction.category)}
+            </div>
+            <div className={styles.content}>
+                <div className={styles.topRow}>
+                    <span className={styles.category}>{transaction.category}</span>
+                    <span className={`${styles.amount} ${isIncome ? styles.income : styles.expense}`}>
+                        {Number(transaction.amount).toFixed(2)}
+                    </span>
+                </div>
+                <div className={styles.bottomRow}>
+                    <span className={styles.note}>{transaction.note || new Date(transaction.date).toLocaleDateString()}</span>
+                </div>
             </div>
         </div>
     );
