@@ -1,0 +1,26 @@
+.fab {
+    position: absolute;
+    bottom: 24px;
+    right: 24px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(11, 87, 208, 0.4);
+    transition: transform 0.2s;
+    z-index: 50;
+}
+
+.fab:active {
+    transform: scale(0.95);
+}
+
+.plus {
+    font-size: 2rem;
+    line-height: 1;
+    margin-top: -2px;
+}

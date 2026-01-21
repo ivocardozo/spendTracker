@@ -1,0 +1,14 @@
+.empty {
+    text-align: center;
+    padding: 40px;
+    color: var(--color-text-secondary);
+}
+
+.listContainer {
+    padding: 0 20px 80px 20px;
+}
+
+.title {
+    margin-bottom: 16px;
+    font-size: 1.1rem;
+}

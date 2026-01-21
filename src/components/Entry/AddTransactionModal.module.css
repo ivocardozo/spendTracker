@@ -1,0 +1,108 @@
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 100;
+}
+
+.modal {
+    background-color: var(--color-surface);
+    width: 100%;
+    max-width: 480px;
+    border-radius: 24px 24px 0 0;
+    padding: 24px;
+    box-shadow: var(--shadow-md);
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.title {
+    font-size: 1.25rem;
+}
+
+.closeBtn {
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.typeToggle {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.toggleBtn {
+    flex: 1;
+    padding: 10px;
+    border-radius: var(--radius-full);
+    font-weight: 600;
+    transition: all 0.2s;
+    background-color: var(--color-bg);
+    color: var(--color-text-secondary);
+}
+
+.expenseActive {
+    background-color: var(--color-danger-bg);
+    color: var(--color-danger);
+}
+
+.incomeActive {
+    background-color: var(--color-success-bg);
+    color: var(--color-success);
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.field {
+    display: block;
+}
+
+.label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 5px;
+}
+
+.input,
+.select {
+    width: 100%;
+    padding: 12px;
+    border-radius: var(--radius-md);
+    background-color: var(--color-bg);
+    border: none;
+    font-size: 1rem;
+    font-family: inherit;
+}
+
+.amountInput {
+    font-size: 1.5rem;
+    font-weight: bold;
+    border: 1px solid transparent;
+}
+
+.submitBtn {
+    margin-top: 10px;
+    width: 100%;
+    padding: 16px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-primary);
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(11, 87, 208, 0.3);
+}
